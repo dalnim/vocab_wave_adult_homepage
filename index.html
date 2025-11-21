@@ -4,572 +4,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>보카 웨이브 - 초등~고등학생을 위한 게임형 영어 단어 학습 앱</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Arial', sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            overflow-x: hidden;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        /* Header */
-        .header {
-            padding: 20px 0;
-            text-align: center;
-            background: rgba(0, 0, 0, 0.3);
-            backdrop-filter: blur(10px);
-        }
-
-        .logo {
-            font-size: 3rem;
-            font-weight: bold;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-            margin-bottom: 10px;
-        }
-
-        .tagline {
-            font-size: 1.2rem;
-            opacity: 0.9;
-        }
-
-        /* Hero Section */
-        .hero {
-            padding: 80px 0;
-            text-align: center;
-            position: relative;
-        }
-
-        .mobile-preview {
-            display: flex;
-            justify-content: center;
-            margin-bottom: 3rem;
-        }
-
-        .mobile-frame {
-            width: 200px;
-            height: 400px;
-            background: #333;
-            border-radius: 25px;
-            padding: 10px;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
-        }
-
-        .mobile-screen {
-            width: 100%;
-            height: 100%;
-            background: #000;
-            border-radius: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .game-video {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border-radius: 20px;
-        }
-
-        .video-placeholder {
-            color: white;
-            text-align: center;
-            font-size: 0.9rem;
-            line-height: 1.4;
-            padding: 1rem;
-        }
-
-        .video-placeholder small {
-            color: #888;
-            font-size: 0.7rem;
-        }
-
-        .game-preview::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
-            animation: shine 2s infinite;
-        }
-
-        @keyframes float {
-
-            0%,
-            100% {
-                transform: translateY(0px);
-            }
-
-            50% {
-                transform: translateY(-20px);
-            }
-        }
-
-        @keyframes shine {
-            0% {
-                transform: translateX(-100%) translateY(-100%) rotate(45deg);
-            }
-
-            100% {
-                transform: translateX(100%) translateY(100%) rotate(45deg);
-            }
-        }
-
-        .hero h1 {
-            font-size: 3.5rem;
-            margin-bottom: 20px;
-            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
-        }
-
-        .hero p {
-            font-size: 1.3rem;
-            margin-bottom: 40px;
-            opacity: 0.9;
-        }
-
-        .cta-buttons {
-            display: flex;
-            gap: 20px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            padding: 15px 30px;
-            border: none;
-            border-radius: 50px;
-            font-size: 1.1rem;
-            font-weight: bold;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            text-decoration: none;
-            display: inline-block;
-        }
-
-        .btn-primary {
-            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
-            color: white;
-            box-shadow: 0 10px 20px rgba(255, 107, 107, 0.3);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 30px rgba(255, 107, 107, 0.4);
-        }
-
-        .btn-secondary {
-            background: rgba(255, 255, 255, 0.2);
-            color: white;
-            border: 2px solid rgba(255, 255, 255, 0.3);
-        }
-
-        .btn-secondary:hover {
-            background: rgba(255, 255, 255, 0.3);
-            transform: translateY(-3px);
-        }
-
-        /* Features Section */
-        .features {
-            padding: 80px 0;
-            background: rgba(0, 0, 0, 0.2);
-        }
-
-        .features h2 {
-            text-align: center;
-            font-size: 2.5rem;
-            margin-bottom: 60px;
-        }
-
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 40px;
-        }
-
-        .feature-card {
-            background: rgba(255, 255, 255, 0.1);
-            padding: 40px 30px;
-            border-radius: 20px;
-            text-align: center;
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            transition: transform 0.3s ease;
-        }
-
-        .feature-card:hover {
-            transform: translateY(-10px);
-        }
-
-        /* Screenshots */
-        .screenshots {
-            padding: 80px 0;
-            background: rgba(0, 0, 0, 0.3);
-        }
-
-        .screenshots h2 {
-            text-align: center;
-            font-size: 2.5rem;
-            margin-bottom: 50px;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-        }
-
-        .screenshots-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-
-        .screenshot-item {
-            text-align: center;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 15px;
-            padding: 1rem;
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            transition: transform 0.3s ease;
-            max-width: 200px;
-            margin: 0 auto;
-        }
-
-        .screenshot-item:hover {
-            transform: translateY(-5px);
-        }
-
-        .screenshot-image {
-            width: 100%;
-            height: 300px;
-            border-radius: 10px;
-            overflow: hidden;
-            margin-bottom: 1rem;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-        }
-
-        .screenshot-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.3s ease;
-        }
-
-        .screenshot-image:hover img {
-            transform: scale(1.05);
-        }
-
-        .screenshot-item h4 {
-            font-size: 1.3rem;
-            margin-bottom: 0.5rem;
-            color: white;
-        }
-
-        .screenshot-item p {
-            font-size: 0.9rem;
-            color: rgba(255, 255, 255, 0.8);
-            line-height: 1.4;
-        }
-
-        /* SRS Section */
-        .srs-section {
-            padding: 80px 0;
-            background: rgba(0, 0, 0, 0.2);
-        }
-
-        .srs-section h2 {
-            text-align: center;
-            font-size: 2.5rem;
-            margin-bottom: 2rem;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-        }
-
-        .srs-content {
-            text-align: center;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .srs-content h3 {
-            font-size: 1.8rem;
-            margin-bottom: 1rem;
-            color: #ffd700;
-        }
-
-        .srs-content p {
-            font-size: 1.2rem;
-            margin-bottom: 2rem;
-            opacity: 0.9;
-        }
-
-        .srs-principles {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            margin-bottom: 2rem;
-            flex-wrap: wrap;
-        }
-
-        .principle {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-size: 1.1rem;
-            background: rgba(255, 255, 255, 0.1);
-            padding: 1rem 1.5rem;
-            border-radius: 25px;
-            backdrop-filter: blur(10px);
-        }
-
-        .principle-icon {
-            font-size: 1.5rem;
-        }
-
-        .srs-features {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            flex-wrap: wrap;
-        }
-
-        .srs-feature {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.5rem;
-            background: rgba(255, 255, 255, 0.1);
-            padding: 1.5rem;
-            border-radius: 15px;
-            backdrop-filter: blur(10px);
-            min-width: 120px;
-        }
-
-        .srs-feature .feature-icon {
-            font-size: 2rem;
-        }
-
-        /* Stats Section */
-        .stats-section {
-            padding: 80px 0;
-            background: rgba(0, 0, 0, 0.3);
-        }
-
-        .stats-section h2 {
-            text-align: center;
-            font-size: 2.5rem;
-            margin-bottom: 3rem;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .stat-item {
-            text-align: center;
-            background: rgba(255, 255, 255, 0.1);
-            padding: 2rem;
-            border-radius: 15px;
-            backdrop-filter: blur(10px);
-        }
-
-        .stat-item h3 {
-            font-size: 3rem;
-            color: #ffd700;
-            margin-bottom: 0.5rem;
-        }
-
-        .stat-item p {
-            font-size: 1.1rem;
-            opacity: 0.9;
-        }
-
-        /* Testimonials */
-        .testimonials {
-            padding: 80px 0;
-            background: rgba(0, 0, 0, 0.2);
-        }
-
-        .testimonials h2 {
-            text-align: center;
-            font-size: 2.5rem;
-            margin-bottom: 3rem;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-        }
-
-        .testimonials-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-
-        .testimonial-item {
-            background: rgba(255, 255, 255, 0.1);
-            padding: 2rem;
-            border-radius: 15px;
-            backdrop-filter: blur(10px);
-            text-align: center;
-        }
-
-        .testimonial-item p {
-            font-size: 1.1rem;
-            line-height: 1.6;
-            margin-bottom: 1rem;
-            font-style: italic;
-        }
-
-        .testimonial-author {
-            font-size: 0.9rem;
-            opacity: 0.8;
-            color: #ffd700;
-        }
-
-        /* Download Section */
-        .download-section {
-            padding: 80px 0;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            text-align: center;
-        }
-
-        .download-section h2 {
-            font-size: 2.5rem;
-            margin-bottom: 2rem;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-        }
-
-        .download-content h3 {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-            color: #ffd700;
-        }
-
-        .download-content p {
-            font-size: 1.2rem;
-            margin-bottom: 2rem;
-            opacity: 0.9;
-        }
-
-        .download-buttons {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            margin-bottom: 2rem;
-            flex-wrap: wrap;
-        }
-
-        .system-requirements {
-            font-size: 0.9rem;
-            opacity: 0.7;
-        }
-
-        .feature-icon {
-            font-size: 3rem;
-            margin-bottom: 20px;
-        }
-
-        .feature-card h3 {
-            font-size: 1.5rem;
-            margin-bottom: 15px;
-        }
-
-        .feature-card p {
-            opacity: 0.9;
-            line-height: 1.6;
-        }
-
-        /* Footer */
-        .footer {
-            padding: 40px 0;
-            text-align: center;
-            background: rgba(0, 0, 0, 0.3);
-        }
-
-        .download-links {
-            display: flex;
-            gap: 20px;
-            justify-content: center;
-            margin-bottom: 30px;
-            flex-wrap: wrap;
-        }
-
-        .download-btn {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 12px 24px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 10px;
-            text-decoration: none;
-            color: white;
-            transition: all 0.3s ease;
-        }
-
-        .download-btn:hover {
-            background: rgba(255, 255, 255, 0.2);
-            transform: translateY(-2px);
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 2.5rem;
-            }
-
-            .cta-buttons {
-                flex-direction: column;
-                align-items: center;
-            }
-
-            .features-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .screenshots-grid {
-                grid-template-columns: 1fr;
-                gap: 1rem;
-            }
-
-            .stats-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .testimonials-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .download-buttons {
-                flex-direction: column;
-                align-items: center;
-            }
-        }
-    </style>
+    <title>보카 웨이브 - 대학생·직장인·유학생을 위한 영어 단어 게임 앱</title>
+    <link rel="stylesheet" href="styles_boy.css">
+    
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MW42LH8626"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-MW42LH8626');
+    </script>
 </head>
 
 <body>
     <header class="header">
         <div class="container">
-            <div class="logo">🎮 보카 웨이브</div>
-            <div class="tagline">단어공부용 게임</div>
+            <div class="logo">🚀 보카 웨이브</div>
+            <div class="tagline">게임과 단어암기를 동시에</div>
         </div>
     </header>
 
@@ -590,120 +42,90 @@
                         </div>
                     </div>
                 </div>
-                <h1>게임을 할수록 단어실력이 쑥쑥!</h1>
-                <p>단어 공부가 더이상 지루하지 않습니다</p>
+                <h1>지루한 단어 암기, 이제 그만하세요<br>게임하면서 영어 단어를 외우는 혁신적인 방법</h1>
+                <p>토익, 토플, 유학 준비... 게임을 할수록 영어 단어 실력이 쑥쑥!</p>
+                <div class="hero-download-buttons">
+                    <a href="https://apps.apple.com/app/vocab-wave/id6747004176" class="app-store-btn" target="_blank">
+                        <img src="./assets/images/AppStore.png" alt="Download on the App Store" />
+                    </a>
+                    <a href="https://play.google.com/store/apps/details?id=com.araonesoft.vocabwave" class="google-play-btn" target="_blank">
+                        <img src="./assets/images/GooglePlay.png" alt="Get it on Google Play" />
+                    </a>
+                </div>
             </div>
         </section>
-
-        <!-- SRS 학습 시스템 섹션 -->
-        <section class="srs-section">
+        <!-- Problem Section -->
+        <section class="section problem-section">
             <div class="container">
-                <h2>🧠 과학적 반복 학습 시스템 (SRS)</h2>
-                <div class="srs-content">
-                    <h3>"잊어버리기 전에 다시 학습하세요!"</h3>
-                    <p>기억 곡선에 따른 최적의 복습 타이밍으로 효율적인 학습</p>
-                    <div class="srs-principles">
-                        <div class="principle">
-                            <span class="principle-icon">✅</span>
-                            <span>아는 단어는 많을수록 이득</span>
-                        </div>
-                        <div class="principle">
-                            <span class="principle-icon">❌</span>
-                            <span>모르는 단어는 알 때까지</span>
-                        </div>
+                <h2>기존 단어 공부의 문제점</h2>
+                <div class="features">
+                    <div class="feature-card bounce-in">
+                        <div class="feature-icon">😴</div>
+                        <h3>지루한 암기</h3>
+                        <p>단어장만 보면 졸음이 쏟아져요. 반복 암기가 너무 지루합니다.</p>
                     </div>
-                    <div class="srs-features">
-                        <div class="srs-feature">
-                            <span class="feature-icon">📊</span>
-                            <span>기억 곡선 분석</span>
-                        </div>
-                        <div class="srs-feature">
-                            <span class="feature-icon">🎯</span>
-                            <span>개인별 맞춤</span>
-                        </div>
-                        <div class="srs-feature">
-                            <span class="feature-icon">🧠</span>
-                            <span>장기 기억 전환</span>
-                        </div>
+                    <div class="feature-card bounce-in">
+                        <div class="feature-icon">⏰</div>
+                        <h3>시간 부족</h3>
+                        <p>바쁜 일상 속에서 단어 공부할 시간이 부족해요. 출퇴근길, 점심시간 등 짧은 시간을 활용하고 싶은데...</p>
+                    </div>
+                    <div class="feature-card bounce-in">
+                        <div class="feature-icon">📉</div>
+                        <h3>지속성 부족</h3>
+                        <p>처음엔 의욕이 넘쳤는데, 며칠 지나면 포기하게 되요. 동기부여가 부족해요.</p>
                     </div>
                 </div>
             </div>
         </section>
-
-        <section id="features" class="features">
-            <div class="container">
-                <h2>🎯 게임 특징</h2>
-                <div class="features-grid">
-                    <div class="feature-card">
-                        <div class="feature-icon">⚡</div>
-                        <h3>강력한 몰입력</h3>
-                        <p>빨리 답을 맞출수록 더 강력해집니다</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">📚</div>
-                        <h3>모르는 단어도 쉽게</h3>
-                        <p>틀린 답은 바로 재학습하고 망각 곡선에 따른 최적의 재학습 기회를 제공합니다</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">📖</div>
-                        <h3>체계적 학습</h3>
-                        <p>학년별 단어장으로 단계적으로 어휘력을 향상시킵니다</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">💥</div>
-                        <h3>강한 성취감</h3>
-                        <p>떼로 몰려오는 강력한 적들도 퀴즈 한방에 제거하는 짜릿함을 느껴보세요</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
         <!-- 게임 플레이 미리보기 섹션 -->
         <section class="screenshots">
             <div class="container">
-                <h2>🎮 실제 게임 화면</h2>
+                <h2>단어 퀴즈를 풀수록 강력해져요</h2>
                 <div class="screenshots-grid">
                     <div class="screenshot-item">
                         <div class="screenshot-image">
                             <img src="./assets/images/screenshots/1.png" alt="몰려드는 적 스크린샷" />
                         </div>
                         <h4>몰려오는 적</h4>
-                        <p>어떻게 하지?</p>
+                        <p>위기 상황! 어떻게 해결할까?</p>
                     </div>
                     <div class="screenshot-item">
                         <div class="screenshot-image">
                             <img src="./assets/images/screenshots/2.png" alt="퀴즈 스크린샷" />
                         </div>
-                        <h4>단어야 구해줘ㅠㅠ</h4>
-                        <p>빨리 정답을 맞추자</p>
+                        <h4>단어 퀴즈로 해결</h4>
+                        <p>빠르게 정답을 맞춰 강력한 공격을!</p>
                     </div>
                     <div class="screenshot-item">
                         <div class="screenshot-image">
                             <img src="./assets/images/screenshots/3.png" alt="공격하는 스크린샷" />
                         </div>
                         <h4>강력한 공격!</h4>
-                        <p>속이 다 시원하군</p>
+                        <p>단어를 외울수록 더 강해집니다</p>
                     </div>
                 </div>
+                <h2 class="screenshots-subtitle"><br>점점 강해지는 적만큼 단어 퀴즈도 자주 나옵니다. 자연스럽게 반복 학습이 됩니다.</h2>
             </div>
         </section>
 
-        <!-- 학습 효과 섹션 -->
-        <section class="stats-section">
+        <section id="features" class="features game-features">
             <div class="container">
-                <h2>📊 학습 성과</h2>
-                <div class="stats-grid">
-                    <div class="stat-item">
-                        <h3>95%</h3>
-                        <p>단어 기억률 향상</p>
+                <h2>게임 특징 ✨</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">⚡</div>
+                        <h3>강력한 몰입력</h3>
+                        <p>게임에 몰입하다 보면 자연스럽게 수백 개의 단어 퀴즈를 풀게 됩니다. 지루할 틈이 없어요.</p>
                     </div>
-                    <div class="stat-item">
-                        <h3>10배</h3>
-                        <p>학습 속도 증가</p>
+                    <div class="feature-card">
+                        <div class="feature-icon">📚</div>
+                        <h3>과학적 반복 학습</h3>
+                        <p>SRS(간격 반복) 시스템으로 잊어버리기 전에 자동으로 복습되어 장기기억에 저장됩니다.</p>
                     </div>
-                    <div class="stat-item">
-                        <h3>95%</h3>
-                        <p>사용자 만족도</p>
+                    <div class="feature-card">
+                        <div class="feature-icon">💥</div>
+                        <h3>강한 성취감</h3>
+                        <p>떼로 몰려오는 강력한 적들도 퀴즈 한 방에 제거하는 짜릿함. 게임하면서 성장하는 느낌을 받을 수 있어요.</p>
                     </div>
                 </div>
             </div>
@@ -715,16 +137,16 @@
                 <h2>💬 사용자 후기</h2>
                 <div class="testimonials-grid">
                     <div class="testimonial-item">
-                        <p>"그동안 단어암기하는게 너무 힘들었는데, 기존 단어 암기어플과는 너무 다르네요."</p>
-                        <div class="testimonial-author">- 김** (초등학교 2학년)</div>
+                        <p>"토익 단어 암기가 너무 지루해서 포기했었는데, 이 앱으로는 게임하듯 재미있게 외울 수 있어요. 하루 30분씩만 해도 일주일 만에 200개는 금방 외웠어요!"</p>
+                        <div class="testimonial-author">- 김** (대학생, 토익 준비 중)</div>
                     </div>
                     <div class="testimonial-item">
-                        <p>"다른 게임은 부모님 몰래 했었는데, 이제는 부모님이 게임 좀 하라고 강요하세요. ㅋㅋ"</p>
-                        <div class="testimonial-author">- 이** (고등학교 1학년)</div>
+                        <p>"출퇴근 지하철에서 하니까 시간도 아깝지 않고, 게임이라 스트레스도 풀리고 단어도 외워지고 일석이조예요. 다른 단어 앱들은 금방 지겨워서 포기했는데 이건 계속 하고 싶어요."</p>
+                        <div class="testimonial-author">- 이** (직장인, 영어 회화 준비 중)</div>
                     </div>
                     <div class="testimonial-item">
-                        <p>"그동안 아이가 공부는 안하고 게임만 해서 고민이었는데, 이제 게임을 할수록 단어공부가 되니 아이가 자신감이 생겨서 좋아요."</p>
-                        <div class="testimonial-author">- 박** (학부모)</div>
+                        <p>"유학 준비하면서 단어 암기가 가장 큰 고민이었는데, 이 앱 덕분에 재미있게 공부할 수 있게 되었어요. 게임을 하면서 자연스럽게 단어가 외워져서 놀랐어요."</p>
+                        <div class="testimonial-author">- 박** (유학 준비생)</div>
                     </div>
                 </div>
             </div>
@@ -736,109 +158,33 @@
         <div class="container">
             <h2>지금 시작하세요!</h2>
             <div class="download-content">
-                <h3>"단어를 외우는데는 왕도가 없습니다. 오로지 반복 학습 뿐"</h3>
-                <p>• 재미로 가득찬 보카 웨이브로 게임을 즐기다 보면 단어 암기 끝!</p>
+                <h3>바쁜 일상 속에서도 재미있게 영어 단어를 외우는 보카 웨이브</h3>
+                <p>토익, 토플, 유학 준비부터 영어 회화까지. 게임하면서 단어를 외우는 혁신적인 경험을 시작하세요.</p>
+                <p>
                 <div class="download-buttons">
-                    <a href="https://apps.apple.com/app/helpee-words/id6473635697" class="download-btn" target="_blank">
-                        <span>📱</span>
-                        <span>App Store</span>
+                    <a href="https://apps.apple.com/app/vocab-wave/id6747004176" class="app-store-btn" target="_blank">
+                        <img src="./assets/images/AppStore.png" alt="Download on the App Store" />
                     </a>
-                    <a href="https://play.google.com/store/apps/details?id=com.araonesoft.helpee" class="download-btn"
+                    <a href="https://play.google.com/store/apps/details?id=com.araonesoft.vocabwave" class="google-play-btn" target="_blank">
+                        <img src="./assets/images/GooglePlay.png" alt="Get it on Google Play" />
+                    </a>
+                    <a href="https://cafe.naver.com/aravoca/15" class="download-btn"
                         target="_blank">
-                        <span>🤖</span>
-                        <span>Google Play</span>
+                        <span>☕</span>
+                        <span>네이버 카페</span>
                     </a>
                 </div>
-                <p class="system-requirements">iOS 13.0+ | Android 8.0+</p>
             </div>
         </div>
     </section>
 
     <footer class="footer">
         <div class="container">
-            <p>&copy; 2024 보카 웨이브. All rights reserved.</p>
+            <p>&copy; 2025 AraOneSoft.co.Ltd. All rights reserved.</p>
         </div>
     </footer>
 
-    <script>
-        // Asset fallback system
-        function loadImageWithFallback(imgElement) {
-            imgElement.onerror = function () {
-                // ./assets/가 실패하면 ../assets/로 시도
-                this.src = this.src.replace('./assets/', '../assets/');
-            };
-        }
-
-        function loadVideoWithFallback(videoElement) {
-            videoElement.onerror = function () {
-                // ./assets/가 실패하면 ../assets/로 시도
-                this.src = this.src.replace('./assets/', '../assets/');
-            };
-        }
-
-        // Apply fallback to all images and videos
-        document.addEventListener('DOMContentLoaded', function () {
-            // Video fallback
-            const video = document.querySelector('.game-video');
-            if (video) {
-                loadVideoWithFallback(video);
-            }
-
-            // Image fallbacks
-            const images = document.querySelectorAll('img[src*="./assets/"]');
-            images.forEach(img => {
-                loadImageWithFallback(img);
-            });
-        });
-
-        // Smooth scrolling for anchor links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-
-        // Add some interactive effects
-        document.querySelectorAll('.feature-card').forEach(card => {
-            card.addEventListener('mouseenter', function () {
-                this.style.background = 'rgba(255, 255, 255, 0.15)';
-            });
-
-            card.addEventListener('mouseleave', function () {
-                this.style.background = 'rgba(255, 255, 255, 0.1)';
-            });
-        });
-
-        // Animate elements on scroll
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                }
-            });
-        }, observerOptions);
-
-        // Observe feature cards
-        document.querySelectorAll('.feature-card').forEach(card => {
-            card.style.opacity = '0';
-            card.style.transform = 'translateY(30px)';
-            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-            observer.observe(card);
-        });
-    </script>
+    <script src="script.js"></script>
 </body>
 
 </html>
